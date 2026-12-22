@@ -43,6 +43,10 @@ Version 0.1 stored the tags as plain text. The migration converts them in existi
 
 Users who can edit a post see all of its content in the editor.
 
+## Sponsors
+
+If this extension is useful to you, you can sponsor the work via [GitHub Sponsors](https://github.com/sponsors/datlechin) or [Buy Me a Coffee](https://buymeacoffee.com/ngoquocdat).
+
 ## Links
 
 - [Packagist](https://packagist.org/packages/datlechin/flarum-bbcode-hide-content)
