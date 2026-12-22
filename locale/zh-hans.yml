@@ -5,6 +5,11 @@ datlechin-bbcode-hide-content:
       bypass_reply_label: 免除回复请求
 
   forum:
+    composer:
+      hide_like_tooltip: 点赞后可见
+      hide_login_tooltip: 对游客隐藏
+      hide_reply_tooltip: 回复后可见
+
     post:
       like_required_text: 你必须点赞才能查看此内容
       login_required_text: 你必须登录才能查看此内容
