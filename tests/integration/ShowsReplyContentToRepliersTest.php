@@ -48,6 +48,21 @@ class ShowsReplyContentToRepliersTest extends TestCase
     }
 
     #[Test]
+    public function the_reply_comes_back_with_the_post_it_shows(): void
+    {
+        $first = $this->startDiscussion(2, '[REPLY]secret[/REPLY]');
+
+        $response = $this->reply(3, $first['discussion'], "@\"normal\"#p{$first['post']} Thanks");
+
+        $mentioned = array_values(array_filter(
+            $this->json($response)['included'],
+            fn (array $resource) => $resource['type'] === 'posts' && $resource['id'] === (string) $first['post']
+        ));
+
+        $this->assertStringContainsString('secret', $mentioned[0]['attributes']['contentHtml']);
+    }
+
+    #[Test]
     public function a_reply_that_does_not_mention_the_post_does_not_show_it(): void
     {
         $first = $this->startDiscussion(2, '[REPLY]secret[/REPLY]');
