@@ -83,12 +83,13 @@ class ShowsLikeContentToLikersTest extends TestCase
     public function a_page_of_posts_looks_up_likes_once(): void
     {
         $discussion = $this->startDiscussion(2, '[LIKE]secret 1[/LIKE]')['discussion'];
+        $replies = [];
 
         foreach (range(2, 8) as $number) {
-            $this->reply(2, $discussion, "[LIKE]secret {$number}[/LIKE]");
+            $replies[] = $this->json($this->reply(2, $discussion, "[LIKE]secret {$number}[/LIKE]"))['data']['id'];
         }
 
-        $this->like(4, 3, true);
+        $this->like((int) $replies[2], 3, true);
 
         $response = $this->send($this->request('GET', '/api/posts', [
             'authenticatedAs' => 3,
@@ -100,7 +101,7 @@ class ShowsLikeContentToLikersTest extends TestCase
             fn (array $post) => str_contains($post['attributes']['contentHtml'], 'secret')
         );
 
-        $this->assertSame(['4'], array_values(array_column($shown, 'id')));
+        $this->assertSame([$replies[2]], array_values(array_column($shown, 'id')));
     }
 
     private function like(int $postId, int $userId, bool $liked): string

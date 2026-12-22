@@ -67,10 +67,12 @@ class KeepsHiddenContentOutOfEmailsTest extends TestCase
     {
         $discussion = $this->startDiscussion(3, 'Something to follow')['discussion'];
 
-        $this->database()->table('discussion_user')->updateOrInsert(
-            ['discussion_id' => $discussion, 'user_id' => 3],
-            ['last_read_post_number' => 1, 'subscription' => 'follow']
-        );
+        $follow = $this->send($this->request('PATCH', "/api/discussions/$discussion", [
+            'authenticatedAs' => 3,
+            'json' => ['data' => ['type' => 'discussions', 'id' => (string) $discussion, 'attributes' => ['subscription' => 'follow']]],
+        ]));
+
+        $this->assertSame(200, $follow->getStatusCode(), (string) $follow->getBody());
 
         $emails = [];
 
