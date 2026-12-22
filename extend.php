@@ -11,21 +11,26 @@
 
 namespace Datlechin\BBCodeHideContent;
 
-use Datlechin\BBCodeHideContent\Formatter\ConfigureBBCodeHideContent;
-use Datlechin\BBCodeHideContent\Formatter\RenderBBCodeHideContent;
+use Datlechin\BBCodeHideContent\Formatter\ConfigureHideTags;
+use Datlechin\BBCodeHideContent\Formatter\RenderHiddenContent;
+use Datlechin\BBCodeHideContent\Formatter\UnparseHiddenContent;
 use Flarum\Extend;
 
 return [
     (new Extend\Frontend('forum'))
-        ->js(__DIR__ . '/js/dist/forum.js')
-        ->css(__DIR__ . '/less/forum.less'),
+        ->js(__DIR__.'/js/dist/forum.js')
+        ->css(__DIR__.'/less/forum.less'),
 
     (new Extend\Frontend('admin'))
-        ->js(__DIR__ . '/js/dist/admin.js'),
+        ->js(__DIR__.'/js/dist/admin.js'),
 
-    new Extend\Locales(__DIR__ . '/locale'),
+    new Extend\Locales(__DIR__.'/locale'),
+
+    (new Extend\ServiceProvider)
+        ->register(HideContentServiceProvider::class),
 
     (new Extend\Formatter)
-        ->configure(ConfigureBBCodeHideContent::class)
-        ->render(RenderBBCodeHideContent::class),
+        ->configure(ConfigureHideTags::class)
+        ->render(RenderHiddenContent::class)
+        ->unparse(UnparseHiddenContent::class),
 ];
