@@ -1,15 +1,30 @@
 {
     "name": "datlechin/flarum-bbcode-hide-content",
-    "description": "Gives users the ability to hide content from other users using BBCode.",
+    "description": "Hide parts of a post from guests, or until the reader likes or replies to it.",
     "keywords": [
         "flarum",
-        "flarum extension"
+        "bbcode",
+        "hide",
+        "hidden content"
     ],
     "type": "flarum-extension",
     "license": "MIT",
+    "support": {
+        "issues": "https://github.com/datlechin/flarum-bbcode-hide-content/issues",
+        "source": "https://github.com/datlechin/flarum-bbcode-hide-content",
+        "forum": "https://discuss.flarum.org/d/31068"
+    },
+    "homepage": "https://nqd.vn",
+    "funding": [
+        {
+            "type": "github",
+            "url": "https://github.com/sponsors/datlechin"
+        }
+    ],
     "require": {
         "php": "^8.2",
-        "flarum/core": "^2.0.0-beta"
+        "flarum/core": "^2.1",
+        "ext-dom": "*"
     },
     "authors": [
         {
@@ -18,10 +33,6 @@
             "role": "Developer"
         }
     ],
-    "support": {
-        "source": "https://github.com/datlechin/flarum-bbcode-hide-content",
-        "forum": "https://discuss.flarum.org/d/31068"
-    },
     "autoload": {
         "psr-4": {
             "Datlechin\\BBCodeHideContent\\": "src/"
@@ -35,7 +46,11 @@
                 "name": "fas fa-eye-slash",
                 "color": "#fff",
                 "backgroundColor": "#D3241C"
-            }
+            },
+            "optional-dependencies": [
+                "flarum-likes",
+                "flarum-mentions"
+            ]
         },
         "flarum-cli": {
             "modules": {
@@ -48,14 +63,50 @@
                 "gitConf": true,
                 "githubActions": true,
                 "prettier": true,
-                "typescript": false,
+                "typescript": true,
                 "bundlewatch": false,
-                "backendTesting": false,
+                "frontendTesting": false,
+                "backendTesting": true,
+                "phpstan": true,
                 "editorConfig": true,
                 "styleci": true
             }
         }
     },
     "minimum-stability": "dev",
-    "prefer-stable": true
+    "prefer-stable": true,
+    "autoload-dev": {
+        "psr-4": {
+            "Datlechin\\BBCodeHideContent\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": [
+            "@test:unit",
+            "@test:integration"
+        ],
+        "test:unit": "phpunit -c tests/phpunit.unit.xml",
+        "test:integration": "phpunit -c tests/phpunit.integration.xml",
+        "test:setup": "@php tests/integration/setup.php",
+        "analyse:phpstan": [
+            "@php tests/phpstan-setup.php",
+            "phpstan analyse"
+        ],
+        "clear-cache:phpstan": "phpstan clear-result-cache"
+    },
+    "scripts-descriptions": {
+        "test": "Runs all tests.",
+        "test:unit": "Runs all unit tests.",
+        "test:integration": "Runs all integration tests.",
+        "test:setup": "Sets up a database for use with integration tests. Execute this only once.",
+        "analyse:phpstan": "Run static analysis"
+    },
+    "require-dev": {
+        "flarum/testing": "^2.0",
+        "flarum/phpstan": "^2.0",
+        "flarum/likes": "*",
+        "flarum/mentions": "*",
+        "flarum/subscriptions": "*",
+        "laravel/pint": "^1.18"
+    }
 }
