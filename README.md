@@ -13,7 +13,8 @@ A [Flarum](https://flarum.org) extension. Hide parts of a post from guests, or u
 - `[REPLY]content[/REPLY]` hides the content until the reader replies to the post with a mention, such as with the post's Reply button. Requires Mentions.
 - Composer buttons for the three tags.
 - The author of the post always sees the content.
-- Hidden content is left out of the API, the page sent to search engines and link previews, and notification emails. Search still matches it.
+- Hidden content is left out of the API, the page that search engines and link embeds read, and notification emails.
+- Forum search still matches hidden text.
 
 ## Installation
 

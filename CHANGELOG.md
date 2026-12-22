@@ -6,13 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
-Run `php flarum migrate` after updating.
-
 ### Changed
 
 - **Breaking:** Requires Flarum 2.1.
 - **Breaking:** Renamed the locale keys of the messages shown in place of hidden content.
-- Posts from version 0.1, which stored the tags as plain text, are converted by a migration.
+- A migration converts the tags that version 0.1 stored as plain text.
 - The Like and Reply composer buttons only show when Likes and Mentions are enabled.
 
 ### Fixed

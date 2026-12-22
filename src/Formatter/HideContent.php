@@ -48,7 +48,7 @@ class HideContent
 
         $dom = Xml::load($xml);
 
-        // Content that cannot be read cannot be shown with its hidden parts left out.
+        // If the XML cannot be parsed, show nothing rather than risk showing hidden parts.
         if (! $dom) {
             return '<t></t>';
         }
