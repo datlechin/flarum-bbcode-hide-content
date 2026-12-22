@@ -11,6 +11,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Breaking:** Requires Flarum 2.1.
 - **Breaking:** Renamed the locale keys of the messages shown in place of hidden content.
 - A migration converts the tags that version 0.1 stored as plain text.
+- Any reply in the discussion now shows `[REPLY]` content in the first post.
 - The Like and Reply composer buttons only show when Likes and Mentions are enabled.
 
 ### Fixed

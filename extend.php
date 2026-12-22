@@ -39,9 +39,9 @@ return [
 
     (new Extend\Conditional)
         ->whenExtensionEnabled('flarum-mentions', fn () => [
-            // A reply returns the posts it mentions, so their [REPLY] content shows without a reload.
+            // A reply returns the first post and the posts it mentions, so their [REPLY] content shows without a reload.
             (new Extend\ApiResource(PostResource::class))
                 ->field('mentionsPosts', fn (ToMany $field) => $field->includable())
-                ->endpoint(Endpoint\Create::class, fn (Endpoint\Create $endpoint) => $endpoint->addDefaultInclude(['mentionsPosts'])),
+                ->endpoint(Endpoint\Create::class, fn (Endpoint\Create $endpoint) => $endpoint->addDefaultInclude(['mentionsPosts', 'discussion.firstPost'])),
         ]),
 ];

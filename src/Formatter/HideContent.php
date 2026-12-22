@@ -92,11 +92,34 @@ class HideContent
 
     protected function hasReplied(User $viewer, CommentPost $post, ?ServerRequestInterface $request): bool
     {
-        return $post->isRelation('mentionedBy') && $this->has('replies', $post, $request, $this->db->table('post_mentions_post')
+        return $post->isRelation('mentionedBy')
+            && ($this->hasMentioned($viewer, $post, $request) || $this->hasRepliedToFirstPost($viewer, $post, $request));
+    }
+
+    protected function hasMentioned(User $viewer, CommentPost $post, ?ServerRequestInterface $request): bool
+    {
+        return $this->has('mentions', $post, $request, $this->db->table('post_mentions_post')
             ->join('posts', 'posts.id', '=', 'post_mentions_post.mentions_post_id')
             ->join('posts as replies', 'replies.id', '=', 'post_mentions_post.post_id')
             ->where('replies.user_id', $viewer->id)
             ->select('post_mentions_post.mentions_post_id as id'));
+    }
+
+    /**
+     * Any reply in the discussion counts for its first post, except deleted ones and those awaiting approval.
+     */
+    protected function hasRepliedToFirstPost(User $viewer, CommentPost $post, ?ServerRequestInterface $request): bool
+    {
+        return $this->has('discussion', $post, $request, $this->db->table('discussions')
+            ->join('posts', 'posts.id', '=', 'discussions.first_post_id')
+            ->join('posts as replies', 'replies.discussion_id', '=', 'discussions.id')
+            ->whereColumn('replies.id', '!=', 'discussions.first_post_id')
+            ->where('replies.user_id', $viewer->id)
+            ->where('replies.type', CommentPost::$type)
+            ->where('replies.is_private', false)
+            ->whereNull('replies.hidden_at')
+            ->distinct()
+            ->select('posts.id as id'));
     }
 
     /**
